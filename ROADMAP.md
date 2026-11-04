@@ -138,17 +138,17 @@ numbers/strings.
   execution order, the moment it's recorded. **Keeps no history / no `drainLog`** — attach before the
   run, observe only (never advance the engine). Each entry is one single-keyed object:
   `{"token"|"event"|"message": …}` or a **decision request**
-  `{"entryRequest"|"exitRequest"|"choiceRequest"|"messageDeliveryRequest": …deciding token…}`. The token
+  `{"entryRequest"|"choiceRequest"|"messageDeliveryRequest": …deciding token…}`. The token
   payload carries `processId, instanceId, nodeId, sequenceFlowId, state, status, data, globals`
   (timestamps live in `status`).
-- **Controller** (attach ⇒ interactive; auto-resolves first-feasible exit, first-feasible non-sequential
-  entry, and directly-addressed delivery — leaves **choice**, **sequential ad-hoc entry**, and
+- **Controller** (attach ⇒ interactive; auto-resolves first-feasible non-sequential entry and
+  directly-addressed delivery — leaves **choice**, **sequential ad-hoc entry**, and
   **ambiguous delivery** to the caller):
-  - `getPendingDecisions()` → `[{type:"entry"|"exit"|"choice"|"messageDelivery", instanceId, nodeId}]`.
+  - `getPendingDecisions()` → `[{type:"entry"|"choice"|"messageDelivery", instanceId, nodeId}]`.
   - `getChoiceCandidates(instanceId, nodeId)` → per choice `{attribute, enumeration:[…]}` **or**
     `{attribute, lowerBound, upperBound, multipleOf?}`.
   - `getMessageCandidates(instanceId, nodeId)` → `[{origin, sender, message:{…}}]`.
-  - `enqueueEntryDecision(json)` / `enqueueExitDecision(json)` — `{instanceId, nodeId, status?}`, the
+  - `enqueueEntryDecision(json)` — `{instanceId, nodeId, status?}`, the
     status in the shape a token record renders it, keyed by attribute name with arrays and objects as JSON,
     an attribute it does not name keeping its value;
     `enqueueChoiceDecision(json)` — `{instanceId, nodeId, choices:[…]}`;
@@ -268,8 +268,7 @@ workbench, rather than working the extra positions around the lib's current API.
 | `READY` | ready | bouncing | **waiting for entry decision** |
 | `ENTERED` | ready | none | proceeds immediately |
 | `BUSY` | busy | **bouncing** (receive task, decision task) / **pulsating** (others) | awaiting message/choice/completion |
-| `COMPLETED` | completion | pulsating | **waiting for exit decision** |
-| `EXITING` | completion | none | proceeds immediately |
+| `COMPLETED` | completion | none | completion checked, then proceeds |
 | `DEPARTED` | departure (on outgoing sequence flow) | token starts travelling | moves to next node |
 | `DONE` / `WITHDRAWN` / `FAILED` | — | flip once → fade out | |
 | `FAILING` | — | emit error icon | |
@@ -403,7 +402,7 @@ spatial/instance claims. (For the record, `bpmn-js-animation` doesn't traverse m
 ### R5 · Decisions panel for manual simulation (drives E.3–E.5)
 
 Manual simulation is the **highest-requirement** work and comes **last** — it needs the live Controller
-loop plus the user-made **contested** decisions (non-sequential entries/exits and direct messages
+loop plus the user-made **contested** decisions (non-sequential entries and direct messages
 auto-resolve upstream). The `getPendingDecisions()` entries the user acts on group into a **dedicated
 Decisions panel** with three sections:
 

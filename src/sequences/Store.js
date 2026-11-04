@@ -21,7 +21,8 @@ export function keyOf(label, node) {
  * shows and can neither run ahead of it nor lag behind. A performer is opened when the token standing at
  * its node becomes `BUSY`, which is before its scope runs, and closed when that token is `COMPLETED`. A
  * token at one of its activities joins its list on `READY`, is the token being conducted from `ENTERED`
- * until `EXITING` releases the performer, and is archived thereafter. Which activities belong to which
+ * until it departs or is done, the engine releasing the performer once its completion is found feasible, and
+ * is archived thereafter. Which activities belong to which
  * performer is what the model resolves and what the store is given; which token of that node performs for a
  * given activity token is the caller's to say, since it is the caller that holds the token hierarchy.
  *

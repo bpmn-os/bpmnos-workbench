@@ -89,7 +89,7 @@ test('nothing else wears the cue', async () => {
   const waits = cue([ 'ConductTask' ]);
 
   for (const [ id, element ] of nodes) {
-    for (const state of [ 'ARRIVED', 'ENTERED', 'COMPLETED', 'EXITING', 'DEPARTED', 'WAITING' ]) {
+    for (const state of [ 'ARRIVED', 'ENTERED', 'COMPLETED', 'DEPARTED', 'WAITING' ]) {
       assert.equal(waits(element, state), null, `${id} at ${state}`);
     }
   }

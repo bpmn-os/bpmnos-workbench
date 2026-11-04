@@ -124,7 +124,7 @@ export default class EngineRunner {
 
   /**
    * Queue one thing the user decided and let the engine carry on. The event names what the controller is
-   * asked to queue — `clockTick`, `termination`, `entry`, `exit`, `choice` or `messageDelivery` — so a
+   * asked to queue — `clockTick`, `termination`, `entry`, `choice` or `messageDelivery` — so a
    * decision this application does not yet make needs no change here.
    */
   enqueue(event, payload) {

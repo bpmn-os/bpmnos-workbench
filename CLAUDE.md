@@ -130,7 +130,7 @@ Key source (this repo):
   The store is written by the player, as the execution state and the messages are, so it shows what the
   canvas shows: a performer is opened when the token at a performing node is drawn `BUSY` and closed on
   `COMPLETED`, and a token at one of its activities queues on `READY`, is conducted from `ENTERED`, and is
-  archived when it exits. Which activities belong to which performer is what the model resolves, asked of
+  archived when it departs or is done. Which activities belong to which performer is what the model resolves, asked of
   `describeModel` once a run begins; which token performs for a given activity token is the climb from it to
   the token standing at the performer node, through the animation's own parentage. Nothing decodes an
   identifier and nothing reads the engine's present, which runs far ahead of the diagram.
@@ -172,8 +172,8 @@ Key source (this repo):
 
   What a record discloses of its token is the values that token held as it finished at the node, frozen by
   the player when it draws a record reporting `COMPLETED`, `FAILED` or `WITHDRAWN` there. Those three are
-  mutually exclusive and are the one point every route out passes through: a task exits and then departs or
-  is done, while an intermediate catching event departs straight from `COMPLETED` and never exits at all. A
+  mutually exclusive and are the one point every route out passes through: an activity and an intermediate
+  catching event alike depart or are done from `COMPLETED`. A
   loop activity completes once per loop, so what is kept is what it held the last time. The three archives
   draw those values one way, through `src/frozen-values.js`, in the sections and lines a token entry uses and
   written with that entry's own formatter, a value read in a record and the same value read while it was
@@ -488,7 +488,7 @@ change calls `notice()`, which serialises `Token::jsonify()`. A **token observab
 
 ```jsonc
 { "processId": "...", "instanceId": "...", "nodeId": "...", "sequenceFlowId": "...",
-  "state": "ARRIVED|READY|ENTERED|BUSY|COMPLETED|EXITING|DEPARTED|...",
+  "state": "ARRIVED|READY|ENTERED|BUSY|COMPLETED|DEPARTED|...",
   "status": { /* named status attributes */ }, "data": { /* named data attributes */ } }
 ```
 

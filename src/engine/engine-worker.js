@@ -29,7 +29,7 @@ import createBPMNOS from '@bpmn-os/bpmnos-wasm';
 // fetches where it is empty. No dispatcher advances time.
 const COMPOSITION = [
   'EnqueuedEvents',
-  'FirstFeasibleExit', 'FirstFeasibleEntry', 'InstantDirectMessage',
+  'FirstFeasibleEntry', 'InstantDirectMessage',
   'FirstEnumeratedChoice', 'CompetingCandidates'
 ];
 
@@ -320,7 +320,6 @@ self.onmessage = async (event) => {
         clockTick: () => controller.enqueueClockTickEvent(),
         termination: () => controller.enqueueTerminationEvent(),
         entry: () => controller.enqueueEntryDecision(payload),
-        exit: () => controller.enqueueExitDecision(payload),
         choice: () => controller.enqueueChoiceDecision(payload),
         messageDelivery: () => controller.enqueueMessageDeliveryDecision(payload)
       }[message.event];

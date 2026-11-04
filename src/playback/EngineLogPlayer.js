@@ -541,7 +541,7 @@ EngineLogPlayer.prototype._resolve = async function(token, flows) {
         this._error(node, label);
         return;
       default:
-        return; // READY / ENTERED / BUSY / COMPLETED / EXITING / WAITING: stay put; the lib parks it
+        return; // READY / ENTERED / BUSY / COMPLETED / WAITING: stay put; the lib parks it
     }
   }
 
@@ -550,7 +550,7 @@ EngineLogPlayer.prototype._resolve = async function(token, flows) {
   // so a back-stacked token is seen scrolling in and THEN moving (not already moved).
   //
   // Only when the step actually MOVES the token, though: a cue-only state — arrival / wait pulse, an
-  // event's busy/completed, exiting — changes nothing positional, so it must NOT scroll the stack, else a
+  // event's busy/completed — changes nothing positional, so it must NOT scroll the stack, else a
   // back instance is yanked to the front just to change a pulse. Moves are the advanceToken/travel steps:
   // READY/ENTERED (→ entry or centre), DEPARTED (→ flow), and — for a container only — BUSY/COMPLETED.
   const moves = state === 'READY' || state === 'ENTERED' || state === 'DEPARTED' ||
@@ -598,18 +598,11 @@ EngineLogPlayer.prototype._resolve = async function(token, flows) {
 
     case 'COMPLETED':
       if (containerLike) {
-        // resting at completion with no cue: the exit that follows is resolved by the engine rather than
-        // asked of the reader
+        // resting at completion with no cue: the token leaves on its own, nothing being asked of the
+        // reader
         return anim.advanceToken({ node, label, position: COMPLETION, animate: null });
       }
       this._cue(node, label, null);
-      return;
-
-    case 'EXITING':
-      // about to leave the activity — clear the wait cue, still resting at completion
-      if (containerLike) {
-        this._cue(node, label, null);
-      }
       return;
 
     case 'DEPARTED':
@@ -776,28 +769,28 @@ EngineLogPlayer.prototype._apply = function(record) {
 
 // The states in which a token is finished at the node it stands at, and the three are mutually exclusive: it
 // completed there, it failed there, or it was withdrawn from it. What it holds then is what it takes away,
-// whichever route it leaves by: a task exits and then departs or is done, and an intermediate catching event
-// departs or is done from COMPLETED without exiting at all, so COMPLETED is the one state both pass through
-// and EXITING is a route of one of them.
+// whichever route it leaves by: an activity and an intermediate catching event alike depart or are done
+// from COMPLETED, so COMPLETED is the one state every route passes through.
 //
 // A loop activity comes back and completes again, so what is kept is what the token held the last time.
 const FINAL = [ 'COMPLETED', 'FAILED', 'WITHDRAWN' ];
 
 // The states in which a token has left the activity it stood at, which is when a performer is done with it.
-// It is a later moment than being finished there: the engine releases the performer on the exit event, so a
-// token that has completed still occupies it, and a token that failed or was withdrawn left without exiting.
-const LEFT = [ 'EXITING', 'DEPARTED', 'DONE', 'FAILED', 'WITHDRAWN' ];
+// It is a later moment than being finished there: the engine releases the performer once the completion is
+// found feasible, so a token that has completed still occupies it until it departs or is done, and a token
+// that failed or was withdrawn released it as it did.
+const LEFT = [ 'DEPARTED', 'DONE', 'FAILED', 'WITHDRAWN' ];
 
 // --- the sequential performers ----------------------------------------------
 //
 // A performer is the token standing at a node that performs, and it performs for as long as that token is
 // busy, which is for as long as the scope it stands in runs. A token at one of its activities queues on
-// READY, is the one being conducted from ENTERED, and is archived once it exits, staying where it stood as
+// READY, is the one being conducted from ENTERED, and is archived once it leaves, staying where it stood as
 // a record of what the performer did.
 //
 // It is archived as it leaves and not as it completes, which are two moments: the engine releases the
-// performer on the exit event, so a token that has completed is still the one being conducted and the
-// performer is still occupied by it. Which activities belong to
+// performer once the completion is found feasible, so a token that has completed is still the one being
+// conducted and the performer is still occupied by it. Which activities belong to
 // which performer is what the model resolved and what the store was given; which token performs for this
 // one is the token tree, climbed here because the animation holds it.
 EngineLogPlayer.prototype._applySequence = function(record) {

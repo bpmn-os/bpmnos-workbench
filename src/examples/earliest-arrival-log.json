@@ -18,7 +18,7 @@
       "instanceId": "Instance1",
       "state": "CREATED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": null,
         "final_location": null,
         "current_location": null
@@ -41,7 +41,7 @@
       "instanceId": "Instance1",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -57,7 +57,7 @@
       "instanceId": "Instance1",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -73,7 +73,24 @@
       "instanceId": "Instance1",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
+        "initial_location": "Origin",
+        "final_location": "Destination",
+        "current_location": "Origin"
+      },
+      "data": {
+        "instance": "Instance1"
+      }
+    }
+  },
+  {
+    "token": {
+      "processId": "EarliestArrival_Process",
+      "instanceId": "Instance1",
+      "nodeId": "StartEvent_1",
+      "state": "CREATED",
+      "status": {
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -90,7 +107,7 @@
       "nodeId": "StartEvent_1",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -107,7 +124,7 @@
       "nodeId": "StartEvent_1",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -124,7 +141,7 @@
       "nodeId": "StartEvent_1",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -142,7 +159,7 @@
       "sequenceFlowId": "Flow_025o6v5",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -160,7 +177,7 @@
       "sequenceFlowId": "Flow_025o6v5",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin"
@@ -185,7 +202,7 @@
       "nodeId": "LoopActivity",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -206,7 +223,7 @@
       "nodeId": "LoopActivity",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -226,7 +243,7 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "LoopActivity",
-      "reward": 0
+      "reward": 0.0
     }
   },
   {
@@ -236,7 +253,7 @@
       "nodeId": "LoopActivity",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -257,7 +274,28 @@
       "nodeId": "LoopActivity",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
+        "initial_location": "Origin",
+        "final_location": "Destination",
+        "current_location": "Origin",
+        "destinations": [],
+        "duration": null,
+        "departure": null,
+        "next_location": null
+      },
+      "data": {
+        "instance": "Instance1"
+      }
+    }
+  },
+  {
+    "token": {
+      "processId": "EarliestArrival_Process",
+      "instanceId": "Instance1",
+      "nodeId": "StartEventTrip",
+      "state": "CREATED",
+      "status": {
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -278,7 +316,7 @@
       "nodeId": "StartEventTrip",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -299,7 +337,7 @@
       "nodeId": "StartEventTrip",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -320,7 +358,7 @@
       "nodeId": "StartEventTrip",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -345,7 +383,7 @@
       "sequenceFlowId": "Flow_1fba3u2",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -370,7 +408,7 @@
       "sequenceFlowId": "Flow_1fba3u2",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -402,7 +440,7 @@
       "nodeId": "SelectDestination",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -428,7 +466,7 @@
       "nodeId": "SelectDestination",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -453,7 +491,7 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "SelectDestination",
-      "reward": 0
+      "reward": 0.0
     }
   },
   {
@@ -463,7 +501,7 @@
       "nodeId": "SelectDestination",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -489,7 +527,7 @@
       "nodeId": "SelectDestination",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -515,7 +553,7 @@
       "nodeId": "SelectDestination",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -543,7 +581,7 @@
       "choices": {
         "index": 1
       },
-      "reward": -18
+      "reward": -18.0
     }
   },
   {
@@ -553,7 +591,7 @@
       "nodeId": "SelectDestination",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -561,77 +599,12 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1",
         "index": 1,
         "departures": [
-          0
-        ]
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "exitRequest": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "SelectDestination",
-      "state": "COMPLETED",
-      "status": {
-        "timestamp": 0,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Origin",
-        "destinations": [
-          "Location1",
-          "Location2"
-        ],
-        "duration": 8,
-        "departure": 0,
-        "next_location": "Location1",
-        "index": 1,
-        "departures": [
-          0
-        ]
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "event": {
-      "decision": "exit",
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "SelectDestination",
-      "reward": 0
-    }
-  },
-  {
-    "token": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "SelectDestination",
-      "state": "EXITING",
-      "status": {
-        "timestamp": 0,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Origin",
-        "destinations": [
-          "Location1",
-          "Location2"
-        ],
-        "duration": 8,
-        "departure": 0,
-        "next_location": "Location1",
-        "index": 1,
-        "departures": [
-          0
+          0.0
         ]
       },
       "data": {
@@ -647,7 +620,7 @@
       "sequenceFlowId": "Flow_0ywb9az",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -655,8 +628,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -672,7 +645,7 @@
       "sequenceFlowId": "Flow_0ywb9az",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -680,8 +653,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -696,7 +669,7 @@
       "nodeId": "TimerEvent",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -704,8 +677,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -720,7 +693,7 @@
       "nodeId": "TimerEvent",
       "state": "BUSY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -728,8 +701,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -744,7 +717,7 @@
       "nodeId": "TimerEvent",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -752,8 +725,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -769,7 +742,7 @@
       "sequenceFlowId": "Flow_0thiqv0",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -777,8 +750,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -794,7 +767,7 @@
       "sequenceFlowId": "Flow_0thiqv0",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -802,8 +775,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -826,7 +799,7 @@
       "nodeId": "Travel",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -834,8 +807,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -850,7 +823,7 @@
       "nodeId": "Travel",
       "state": "READY",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -858,8 +831,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -873,7 +846,7 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "Travel",
-      "reward": -8
+      "reward": -8.0
     }
   },
   {
@@ -883,7 +856,7 @@
       "nodeId": "Travel",
       "state": "ENTERED",
       "status": {
-        "timestamp": 0,
+        "timestamp": 0.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Origin",
@@ -891,8 +864,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -907,7 +880,7 @@
       "nodeId": "Travel",
       "state": "BUSY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -915,8 +888,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -987,7 +960,7 @@
       "nodeId": "Travel",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -995,65 +968,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
-        "next_location": "Location1"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "exitRequest": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "Travel",
-      "state": "COMPLETED",
-      "status": {
-        "timestamp": 8,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Location1",
-        "destinations": [
-          "Location1",
-          "Location2"
-        ],
-        "duration": 8,
-        "departure": 0,
-        "next_location": "Location1"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "event": {
-      "decision": "exit",
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "Travel",
-      "reward": 0
-    }
-  },
-  {
-    "token": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "Travel",
-      "state": "EXITING",
-      "status": {
-        "timestamp": 8,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Location1",
-        "destinations": [
-          "Location1",
-          "Location2"
-        ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1069,7 +985,7 @@
       "sequenceFlowId": "Flow_1pxdiiz",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1077,8 +993,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1094,7 +1010,7 @@
       "sequenceFlowId": "Flow_1pxdiiz",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1102,8 +1018,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1118,7 +1034,7 @@
       "nodeId": "EndEventTrip",
       "state": "ENTERED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1126,8 +1042,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1142,7 +1058,7 @@
       "nodeId": "EndEventTrip",
       "state": "DONE",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1150,8 +1066,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1166,7 +1082,7 @@
       "nodeId": "LoopActivity",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1174,46 +1090,13 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
         "instance": "Instance1"
       }
-    }
-  },
-  {
-    "exitRequest": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "LoopActivity",
-      "state": "COMPLETED",
-      "status": {
-        "timestamp": 8,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Location1",
-        "destinations": [
-          "Location1",
-          "Location2"
-        ],
-        "duration": 8,
-        "departure": 0,
-        "next_location": "Location1"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "event": {
-      "decision": "exit",
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "LoopActivity",
-      "reward": 0
     }
   },
   {
@@ -1221,9 +1104,9 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "LoopActivity",
-      "state": "EXITING",
+      "state": "READY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1231,8 +1114,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1245,9 +1128,9 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "LoopActivity",
-      "state": "EXITING",
+      "state": "READY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1255,8 +1138,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1270,7 +1153,7 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "LoopActivity",
-      "reward": 0
+      "reward": 0.0
     }
   },
   {
@@ -1280,7 +1163,7 @@
       "nodeId": "LoopActivity",
       "state": "ENTERED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1288,8 +1171,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1304,7 +1187,7 @@
       "nodeId": "LoopActivity",
       "state": "BUSY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1312,8 +1195,32 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
+        "next_location": "Location1"
+      },
+      "data": {
+        "instance": "Instance1"
+      }
+    }
+  },
+  {
+    "token": {
+      "processId": "EarliestArrival_Process",
+      "instanceId": "Instance1",
+      "nodeId": "StartEventTrip",
+      "state": "CREATED",
+      "status": {
+        "timestamp": 8.0,
+        "initial_location": "Origin",
+        "final_location": "Destination",
+        "current_location": "Location1",
+        "destinations": [
+          "Location1",
+          "Location2"
+        ],
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1328,7 +1235,7 @@
       "nodeId": "StartEventTrip",
       "state": "ENTERED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1336,8 +1243,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1352,7 +1259,7 @@
       "nodeId": "StartEventTrip",
       "state": "BUSY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
@@ -1360,8 +1267,8 @@
           "Location1",
           "Location2"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1376,15 +1283,15 @@
       "nodeId": "StartEventTrip",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1400,15 +1307,15 @@
       "sequenceFlowId": "Flow_1fba3u2",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1424,15 +1331,15 @@
       "sequenceFlowId": "Flow_1fba3u2",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1"
       },
       "data": {
@@ -1455,15 +1362,15 @@
       "nodeId": "SelectDestination",
       "state": "READY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1",
         "index": null,
         "departures": []
@@ -1480,15 +1387,15 @@
       "nodeId": "SelectDestination",
       "state": "READY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1",
         "index": null,
         "departures": []
@@ -1504,7 +1411,7 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "SelectDestination",
-      "reward": 0
+      "reward": 0.0
     }
   },
   {
@@ -1514,15 +1421,15 @@
       "nodeId": "SelectDestination",
       "state": "ENTERED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1",
         "index": null,
         "departures": []
@@ -1539,15 +1446,15 @@
       "nodeId": "SelectDestination",
       "state": "BUSY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1",
         "index": null,
         "departures": []
@@ -1564,15 +1471,15 @@
       "nodeId": "SelectDestination",
       "state": "BUSY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 8,
-        "departure": 0,
+        "duration": 8.0,
+        "departure": 0.0,
         "next_location": "Location1",
         "index": null,
         "departures": []
@@ -1591,7 +1498,7 @@
       "choices": {
         "index": 1
       },
-      "reward": -34
+      "reward": -34.0
     }
   },
   {
@@ -1601,94 +1508,23 @@
       "nodeId": "SelectDestination",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination",
         "index": 1,
         "departures": [
-          10,
-          20,
-          30,
-          40,
-          50
-        ]
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "exitRequest": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "SelectDestination",
-      "state": "COMPLETED",
-      "status": {
-        "timestamp": 8,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Location1",
-        "destinations": [
-          "Destination"
-        ],
-        "duration": 32,
-        "departure": 10,
-        "next_location": "Destination",
-        "index": 1,
-        "departures": [
-          10,
-          20,
-          30,
-          40,
-          50
-        ]
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "event": {
-      "decision": "exit",
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "SelectDestination",
-      "reward": 0
-    }
-  },
-  {
-    "token": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "SelectDestination",
-      "state": "EXITING",
-      "status": {
-        "timestamp": 8,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Location1",
-        "destinations": [
-          "Destination"
-        ],
-        "duration": 32,
-        "departure": 10,
-        "next_location": "Destination",
-        "index": 1,
-        "departures": [
-          10,
-          20,
-          30,
-          40,
-          50
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0
         ]
       },
       "data": {
@@ -1704,15 +1540,15 @@
       "sequenceFlowId": "Flow_0ywb9az",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1728,15 +1564,15 @@
       "sequenceFlowId": "Flow_0ywb9az",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1751,15 +1587,15 @@
       "nodeId": "TimerEvent",
       "state": "ENTERED",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1774,15 +1610,15 @@
       "nodeId": "TimerEvent",
       "state": "BUSY",
       "status": {
-        "timestamp": 8,
+        "timestamp": 8.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1817,15 +1653,15 @@
       "nodeId": "TimerEvent",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 10,
+        "timestamp": 10.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1841,15 +1677,15 @@
       "sequenceFlowId": "Flow_0thiqv0",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 10,
+        "timestamp": 10.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1865,15 +1701,15 @@
       "sequenceFlowId": "Flow_0thiqv0",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 10,
+        "timestamp": 10.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1896,15 +1732,15 @@
       "nodeId": "Travel",
       "state": "READY",
       "status": {
-        "timestamp": 10,
+        "timestamp": 10.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1919,15 +1755,15 @@
       "nodeId": "Travel",
       "state": "READY",
       "status": {
-        "timestamp": 10,
+        "timestamp": 10.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1941,7 +1777,7 @@
       "processId": "EarliestArrival_Process",
       "instanceId": "Instance1",
       "nodeId": "Travel",
-      "reward": -32
+      "reward": -32.0
     }
   },
   {
@@ -1951,15 +1787,15 @@
       "nodeId": "Travel",
       "state": "ENTERED",
       "status": {
-        "timestamp": 10,
+        "timestamp": 10.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Location1",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -1974,15 +1810,15 @@
       "nodeId": "Travel",
       "state": "BUSY",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2197,70 +2033,15 @@
       "nodeId": "Travel",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
-        "next_location": "Destination"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "exitRequest": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "Travel",
-      "state": "COMPLETED",
-      "status": {
-        "timestamp": 42,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Destination",
-        "destinations": [
-          "Destination"
-        ],
-        "duration": 32,
-        "departure": 10,
-        "next_location": "Destination"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "event": {
-      "decision": "exit",
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "Travel",
-      "reward": 0
-    }
-  },
-  {
-    "token": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "Travel",
-      "state": "EXITING",
-      "status": {
-        "timestamp": 42,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Destination",
-        "destinations": [
-          "Destination"
-        ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2276,15 +2057,15 @@
       "sequenceFlowId": "Flow_1pxdiiz",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2300,15 +2081,15 @@
       "sequenceFlowId": "Flow_1pxdiiz",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2323,15 +2104,15 @@
       "nodeId": "EndEventTrip",
       "state": "ENTERED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2346,15 +2127,15 @@
       "nodeId": "EndEventTrip",
       "state": "DONE",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2369,70 +2150,15 @@
       "nodeId": "LoopActivity",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination",
         "destinations": [
           "Destination"
         ],
-        "duration": 32,
-        "departure": 10,
-        "next_location": "Destination"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "exitRequest": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "LoopActivity",
-      "state": "COMPLETED",
-      "status": {
-        "timestamp": 42,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Destination",
-        "destinations": [
-          "Destination"
-        ],
-        "duration": 32,
-        "departure": 10,
-        "next_location": "Destination"
-      },
-      "data": {
-        "instance": "Instance1"
-      }
-    }
-  },
-  {
-    "event": {
-      "decision": "exit",
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "LoopActivity",
-      "reward": 0
-    }
-  },
-  {
-    "token": {
-      "processId": "EarliestArrival_Process",
-      "instanceId": "Instance1",
-      "nodeId": "LoopActivity",
-      "state": "EXITING",
-      "status": {
-        "timestamp": 42,
-        "initial_location": "Origin",
-        "final_location": "Destination",
-        "current_location": "Destination",
-        "destinations": [
-          "Destination"
-        ],
-        "duration": 32,
-        "departure": 10,
+        "duration": 32.0,
+        "departure": 10.0,
         "next_location": "Destination"
       },
       "data": {
@@ -2448,7 +2174,7 @@
       "sequenceFlowId": "Flow_1xj9350",
       "state": "DEPARTED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination"
@@ -2466,7 +2192,7 @@
       "sequenceFlowId": "Flow_1xj9350",
       "state": "ARRIVED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination"
@@ -2483,7 +2209,7 @@
       "nodeId": "EndEvent_1",
       "state": "ENTERED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination"
@@ -2500,7 +2226,7 @@
       "nodeId": "EndEvent_1",
       "state": "DONE",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination"
@@ -2516,7 +2242,7 @@
       "instanceId": "Instance1",
       "state": "COMPLETED",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination"
@@ -2528,8 +2254,8 @@
   },
   {
     "objective": {
-      "value": -42,
-      "change": -42
+      "value": -42.0,
+      "change": -42.0
     }
   },
   {
@@ -2538,7 +2264,7 @@
       "instanceId": "Instance1",
       "state": "DONE",
       "status": {
-        "timestamp": 42,
+        "timestamp": 42.0,
         "initial_location": "Origin",
         "final_location": "Destination",
         "current_location": "Destination"
