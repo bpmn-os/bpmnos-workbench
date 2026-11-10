@@ -29,8 +29,7 @@ import createBPMNOS from '@bpmn-os/bpmnos-wasm';
 // fetches where it is empty. No dispatcher advances time.
 const COMPOSITION = [
   'EnqueuedEvents',
-  'FirstFeasibleEntry', 'InstantDirectMessage',
-  'FirstEnumeratedChoice', 'CompetingCandidates'
+  'FirstChoice', 'CompetingCandidates'
 ];
 
 // The data provider holds time, so that the engine advances it only where a greedy run lets it and a manual
@@ -40,11 +39,12 @@ const PROVIDER = (seed) => JSON.stringify({ provider: 'stochastic', seed, clockT
 // The dispatchers only a greedy run lets speak: the two that decide, because in a manual run the reader
 // decides.
 // `SequentialEntries` is in neither, the Sequences tab answering the entry of a child of a sequential ad hoc
-// subprocess from the order it holds, and `InstantDirectMessage` speaks in both, an addressed delivery being
-// no decision. Each dispatcher joins this list as its panel arrives.
+// subprocess from the order it holds. The engine itself enters every other activity and delivers every
+// addressed message, neither being a decision, so no dispatcher is composed for them. Each dispatcher joins
+// this list as its panel arrives.
 //
 // The positions are read from the composition rather than written down, so reordering it moves them too.
-const GREEDY_ONLY = [ 'FirstEnumeratedChoice', 'CompetingCandidates' ]
+const GREEDY_ONLY = [ 'FirstChoice', 'CompetingCandidates' ]
   .map(name => COMPOSITION.indexOf(name));
 
 const ready = createBPMNOS();
