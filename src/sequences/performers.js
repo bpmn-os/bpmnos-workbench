@@ -15,11 +15,11 @@
  *
  * That constructor then resolves the node performing for it. It begins at the subprocess itself and climbs
  * its parents while they are child nodes, taking the first activity that declares a sequential performer;
- * the climb stops at an enclosing ad hoc subprocess, whose own performer must have been found before it. If
- * the climb reaches the process and the process declares one, the process performs. Failing all of that the
- * subprocess performs for itself, which is what the constructor initialises the performer to. A performer
- * is therefore an ad hoc subprocess, any activity enclosing one — a subprocess among them — or a process,
- * and each of those is drawn as what it is.
+ * the climb stops at an enclosing ad hoc subprocess, whose child holds that subprocess's performer while it
+ * is executed. If the climb reaches the process and the process declares one, the process performs. Failing
+ * all of that the constructor throws, so that the engine refuses the model. A performer is therefore an ad
+ * hoc subprocess, any activity enclosing one — a subprocess among them — or a process, and each of those is
+ * drawn as what it is.
  *
  * `Model::hasSequentialPerformer` is what "declares" means: a resource role that is a performer named
  * exactly `Sequential`.
@@ -50,32 +50,28 @@ function hasSequentialPerformer(bo) {
  * `SequentialAdHocSubProcess::SequentialAdHocSubProcess`: the node performing for this ad hoc subprocess.
  *
  * @param {Object} adHocSubProcess  the subprocess's business object
- * @return {Object} the performing node's business object, which is the subprocess itself where nothing else
- *   declares the role
+ * @return {Object|undefined} the performing node's business object, or nothing where no node declares the
+ *   role, a model the engine refuses
  */
 export function performerFor(adHocSubProcess) {
-  let performer = adHocSubProcess,
-      node = adHocSubProcess;
+  let node = adHocSubProcess;
 
   // a child node is one standing in a scope, which the process itself does not
   while (node && !represents(node, 'bpmn:Process') && node.$parent) {
     if (represents(node, 'bpmn:Activity') && hasSequentialPerformer(node)) {
-      performer = node;
-      break;
+      return node;
     }
 
     node = node.$parent;
 
     if (represents(node, 'bpmn:AdHocSubProcess')) {
-      break; // the performer of an ad hoc subprocess is found before any enclosing one
+      return; // the performer of an ad hoc subprocess is found before any enclosing one
     }
   }
 
   if (represents(node, 'bpmn:Process') && hasSequentialPerformer(node)) {
-    performer = node;
+    return node;
   }
-
-  return performer;
 }
 
 /** The scopes a scope holds, which are the flow elements that hold flow elements of their own. */
@@ -95,9 +91,11 @@ export default function collectPerformers(definitions) {
 
   function collect(scope) {
     childNodes(scope).forEach((child) => {
-      if (represents(child, 'bpmn:AdHocSubProcess')) {
-        const performer = performerFor(child).id,
-              activities = performers.get(performer) || [];
+      // an ad hoc subprocess without a performer belongs to a model the engine refuses, which no log replays
+      const performer = represents(child, 'bpmn:AdHocSubProcess') && performerFor(child);
+
+      if (performer) {
+        const activities = performers.get(performer.id) || [];
 
         childNodes(child).forEach((candidate) => {
           if (represents(candidate, 'bpmn:Activity')) {
@@ -105,7 +103,7 @@ export default function collectPerformers(definitions) {
           }
         });
 
-        performers.set(performer, activities);
+        performers.set(performer.id, activities);
       }
 
       collect(child); // a scope holding no flow elements yields none, so every child may be descended
