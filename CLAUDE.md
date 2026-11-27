@@ -22,8 +22,8 @@ once; `index.js` wires it as the `executionState` service, following the animati
 `token.removed` and `tokens.cleared`; `sections.js` resolves what a node declares against the store into the
 rows a token entry shows; `View.js` draws those rows as three collapsible sections of `bpmn-js-side-panel`
 and keeps a shown value current by writing into the element carrying it. `EngineLogPlayer` is the only
-writer: it applies each record as it replays it. Neither keyword is held or shown, `Instance` being a token's
-label and `Timestamp` being the clock on the canvas. The Tokens tab is given the body through
+writer: it applies each record as it replays it. No keyword is held or shown, `Instance` being a token's
+label, `Time` being the clock on the canvas, and `Timestamp` being hidden with them. The Tokens tab is given the body through
 `config.tokenPanel.renderTokenDetail`, which `bpmn-js-animation` reads as it builds its lists, so the
 renderer is passed at construction and creates its view on the first row it draws. The repository has an
 `exports` map on the pattern `bpmn-workbench` uses, offering `./execution-state` and its three pieces,

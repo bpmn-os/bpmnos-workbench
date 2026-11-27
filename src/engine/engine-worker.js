@@ -22,29 +22,31 @@ import createBPMNOS from '@bpmn-os/bpmnos-wasm';
 // is a property the controller turns over between fetches, so nothing is rebuilt when the mode changes and
 // a run survives it.
 //
-// A position is a precedence, and `EnqueuedEvents` comes first because it is what the page says while
-// everything behind it is what the run settles for itself: ahead of the deciders, a termination ends the run
-// when it is given rather than at the first fetch where none of them has anything to say, and what the
-// reader answers is dispatched before anything automatic settles something else. It costs nothing at the
-// fetches where it is empty. No dispatcher advances time.
+// The deciders are the engine's greedy controller in its order, and the controller compares them as the
+// engine does: the decision of the highest reward among them is dispatched, no kind of decision taking
+// precedence over another. `EnqueuedEvents` comes first and takes precedence over all of them, what the page
+// enqueues being an event rather than a decision, because it is what the page says while everything behind
+// it is what the run settles for itself: ahead of the deciders, a termination ends the run when it is given
+// rather than at the first fetch where none of them has anything to say, and what the reader answers is
+// dispatched before anything automatic settles something else. It costs nothing at the fetches where it is
+// empty. No dispatcher advances time.
 const COMPOSITION = [
   'EnqueuedEvents',
-  'FirstChoice', 'CompetingCandidates'
+  'Choices', 'SequentialEntries', 'MessageDeliveries'
 ];
 
 // The data provider holds time, so that the engine advances it only where a greedy run lets it and a manual
 // run advances it only by the clock ticks the reader enqueues.
 const PROVIDER = (seed) => JSON.stringify({ provider: 'stochastic', seed, clockTickDuration: 'hold' });
 
-// The dispatchers only a greedy run lets speak: the two that decide, because in a manual run the reader
-// decides.
-// `SequentialEntries` is in neither, the Sequences tab answering the entry of a child of a sequential ad hoc
-// subprocess from the order it holds. The engine itself enters every other activity and delivers every
-// addressed message, neither being a decision, so no dispatcher is composed for them. Each dispatcher joins
-// this list as its panel arrives.
+// The dispatchers only a greedy run lets speak: the three that decide, because in a manual run the reader
+// decides — a choice in the Decisions tab, the entry of a child of a sequential ad hoc subprocess from the
+// order the Sequences tab holds, and an ambiguous message delivery in the Messages tab. The engine itself
+// enters every other activity and delivers every addressed message, neither being a decision, so no
+// dispatcher is composed for them.
 //
 // The positions are read from the composition rather than written down, so reordering it moves them too.
-const GREEDY_ONLY = [ 'FirstChoice', 'CompetingCandidates' ]
+const GREEDY_ONLY = [ 'Choices', 'SequentialEntries', 'MessageDeliveries' ]
   .map(name => COMPOSITION.indexOf(name));
 
 const ready = createBPMNOS();

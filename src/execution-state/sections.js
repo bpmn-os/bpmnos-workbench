@@ -9,11 +9,13 @@ import { attributeName, isKeyword } from './Store.js';
  * the set is a property of the node, it stands for as long as the token's node does, which is what lets a
  * body be written into rather than rebuilt while a run advances.
  *
- * Neither keyword is shown. A token's `Instance` is the label on its own summary row and its `Timestamp` is
- * what the clock on the canvas reads, so both would be a second copy of something already on the screen.
+ * No keyword is shown. A token's `Instance` is the label on its own summary row and `Time` is what the clock
+ * on the canvas reads, so both would be a second copy of something already on the screen, and a token's
+ * `Timestamp` is hidden with them.
  *
  * A section holding no rows is left out. In a well-formed model that is the globals of a model declaring
- * none, and either of the other two where the process declares nothing beyond the keyword itself.
+ * none beyond the time, and either of the other two where the process declares nothing beyond the keyword
+ * itself.
  */
 
 const CATEGORIES = [

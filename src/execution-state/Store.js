@@ -6,8 +6,8 @@
  * exactly as long as the tokens that carry them, and answers what a given token holds for a given
  * declaration.
  *
- * Neither keyword is held. `Instance` is a token's label and `Timestamp` is what the clock on the canvas
- * reads, so both are on the screen already; see {@link isKeyword}.
+ * No keyword is held. `Instance` is a token's label and `Time` is what the clock on the canvas reads, so both
+ * are on the screen already, and `Timestamp` is hidden with them; see {@link isKeyword}.
  *
  * An attribute identifier is never a key on its own. An attribute is declared once but exists once per
  * instance of the scope declaring it, so the same identifier holds a different value in every container and
@@ -39,27 +39,29 @@ const GLOBALS = 'globals';
 const SEPARATOR = '|';
 
 /**
- * The two attributes the engine identifies by their identifier rather than by their name, matched against
- * `BPMNOS::Keyword`. `Timestamp` is the first status attribute of every process and `Instance` the first
- * data attribute a process declares, and the engine refuses to load a model declaring one of them elsewhere.
+ * The three attributes the engine identifies by their identifier rather than by their name, matched against
+ * `BPMNOS::Keyword`. `Time` is the first global attribute of the model, `Timestamp` the first status attribute
+ * of every process and `Instance` the first data attribute a process declares, and the engine refuses to load
+ * a model declaring one of them elsewhere.
  */
+export const TIME = 'Time';
 export const TIMESTAMP = 'Timestamp';
 export const INSTANCE = 'Instance';
 
 /**
  * Whether an attribute is one of the keywords, which the store neither holds nor answers for.
  *
- * Each is shown elsewhere, and holding it here would be holding a value that is already on the screen.
  * A token's `Instance` is its label, which every token entry carries in its summary row, and it is by
  * construction the label the workbench gives the token; it is also per container, immutable once set, and
- * owned by no identifiable token, so it could not be stored by the ownership rule in any case. A token's
- * `Timestamp` is in step with the system state at the moment its record is emitted, which is what the clock
- * on the canvas reads, so it is on the screen already, and it is the one attribute that moves on nearly
- * every record. The objective is no attribute: the engine holds it and reports it in records of its own,
+ * owned by no identifiable token, so it could not be stored by the ownership rule in any case. `Time` is the
+ * current time of the run, which the engine sets at every clock tick and which the clock on the canvas reads
+ * from the clock ticks, so holding it here would be holding a value that is already on the screen. A token's
+ * `Timestamp` is the time of its latest change of state, equal to the time except while a task is busy,
+ * when it is the expected completion, and it is the one status attribute that moves on nearly every record. The objective is no attribute: the engine holds it and reports it in records of its own,
  * which the objective chip on the canvas reads.
  */
 export function isKeyword(attribute) {
-  return attribute.id === TIMESTAMP || attribute.id === INSTANCE;
+  return attribute.id === TIME || attribute.id === TIMESTAMP || attribute.id === INSTANCE;
 }
 
 export default class ExecutionStateStore {
@@ -244,12 +246,12 @@ export default class ExecutionStateStore {
    * @param {Object} attribute  a declaration as the registry reports it
    */
   getValue(node, label, attribute) {
-    if (attribute.scope === 'global') {
-      return value(this._globals, attribute.id);
+    if (isKeyword(attribute)) {
+      return null; // no keyword is held here; see `isKeyword`
     }
 
-    if (isKeyword(attribute)) {
-      return null; // neither is held here; see `isKeyword`
+    if (attribute.scope === 'global') {
+      return value(this._globals, attribute.id);
     }
 
     if (attribute.scope === 'status') {
@@ -282,7 +284,7 @@ export default class ExecutionStateStore {
    * workbench deliberately does not animate, the token at its start event being the outermost within it.
    *
    * @return {{ node: String, label: String }|null}  null for anything that is not owned, which is a status
-   *         attribute, a global, either keyword, and a data attribute no ancestor sees
+   *         attribute, a global, a keyword, and a data attribute no ancestor sees
    */
   ownerOf(node, label, attribute) {
     if (attribute.scope !== 'data' || isKeyword(attribute)) {
