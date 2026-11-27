@@ -19,7 +19,7 @@ import './app.less';
 import BpmnModeler from 'bpmn-js/lib/Modeler.js';
 
 import { BpmnPropertiesPanelModule } from 'bpmn-js-properties-panel';
-import SidePanelModule from 'bpmn-js-side-panel';
+import SidePanelModule, { SIDE_PANEL_ICON } from 'bpmn-js-side-panel';
 
 // A bpmn:DataStore behind every bpmn:DataStoreReference. bpmn-js creates the store's counterpart, a
 // bpmn:DataObject, for every bpmn:DataObjectReference, and creates nothing for a store, so a store
@@ -180,6 +180,11 @@ modeler.importXML(newDiagram).catch(err => console.error('failed to import diagr
 // step being played is the one in view. The setting belongs to the animator, so the button reads it, writes
 // it, and follows it changing; the toolbar is told an icon, a type, an action, and which configuration to
 // show, and knows none of the rest.
+//
+// The side panel is shown or hidden from the rightmost button, in every mode, since the panel is there in
+// every mode. Hidden, it is not drawn at all and the canvas takes its width; shown again, it is as it was,
+// and as each mode arranges it, the arrangement going on underneath while it is hidden. The button is a
+// plain one rather than a toggle, the panel itself saying whether it is shown.
 const toolbar = createToolbar(modeler, {
   buttons: {
     'auto-focus': {
@@ -188,11 +193,16 @@ const toolbar = createToolbar(modeler, {
       title: 'Auto-focus',
       pressed: modeler.get('animator').getAutoFocus(),
       action: (on) => modeler.get('animator').autoFocus(on)
+    },
+    'side-panel': {
+      icon: SIDE_PANEL_ICON,
+      title: 'Side panel',
+      action: () => { const sidePanel = modeler.get('sidePanel'); sidePanel.setVisible(!sidePanel.isVisible()); }
     }
   },
   configurations: {
-    model: [ 'load', 'save', 'export', 'center', 'zoom-in', 'zoom-out' ],
-    run: [ 'auto-focus', 'center', 'zoom-in', 'zoom-out' ]
+    model: [ 'load', 'save', 'export', 'center', 'zoom-in', 'zoom-out', 'side-panel' ],
+    run: [ 'auto-focus', 'center', 'zoom-in', 'zoom-out', 'side-panel' ]
   },
   configuration: 'model'
 });

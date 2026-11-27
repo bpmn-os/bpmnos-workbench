@@ -18,7 +18,7 @@ leaves is the one the next run begins with.
 
 ## Model
 
-This is the default mode. You edit the process and its BPMN-OS attributes in the properties panel. A model checker reports problems in the Issues tab as you edit. The toolbar opens, saves, and exports diagrams and fits the view to the canvas.
+This is the default mode. You edit the process and its BPMN-OS attributes in the properties panel. A model checker reports problems in the Issues tab as you edit. The toolbar opens, saves, and exports diagrams and fits the view to the canvas. Its rightmost button, present in every mode, hides the side panel altogether and shows it again as it was.
 
 ## Greedy simulation
 
