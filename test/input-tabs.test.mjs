@@ -61,8 +61,8 @@ test('a table stands in a column of its own, right of what a run produces', asyn
         costs = panel.added.get('input:lookup:costs.csv');
 
   assert.equal(instance.label, 'Instance');
-  assert.equal(instance.open, false, 'closed, as every column of this workbench is');
-  assert.equal(costs.open, false);
+  assert.equal(instance.open, true, 'open, since a simulation begins with what it is given');
+  assert.equal(costs.open, true);
   assert.ok(instance.priority < -3, 'right of Decisions, the last column a run fills');
   assert.ok(costs.priority < instance.priority, 'and the lookups in the order the model asks for');
 });

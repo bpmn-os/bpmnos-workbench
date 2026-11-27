@@ -32,17 +32,21 @@ renderer is passed at construction and creates its view on the first row it draw
 The canvas carries `bpmnos-js/annotation`, whose execution data box stays usable while a run is on: the
 workbench declares that through `config.mode.exceptions`, which `bpmn-js-animation` reads to decide what a
 read-only mode still permits, and `bpmnos-js`'s `annotationRole` says which elements those permissions are
-about. The Properties tab shows a note there instead of its fields, through `bpmn-js-side-panel`'s
-`setNote`, and a mode switch leaves the reader on the tab they were on.
+about.
 
-The panel is in the side panel's column view, every tab a column with a resizer of its own carrying its
-name, and `src/app.js` closes all six when the workbench starts. The application says that and not the
-panel: a module registering a tab knows what that tab wants, and only the application knows the whole
-arrangement, which is why the six identifiers are named in one place there rather than each module being
-told what to ask for. The order is the tabs' priorities, Properties and Issues from upstream and then the
-four a run concerns, Tokens, Messages, Sequences and Decisions, the last being the one a reader answers and
-therefore the one furthest from the diagram. Which columns a mode hides is not yet decided and nothing
-hides one today.
+Each mode has a panel of its own, which `src/app.js` states in `arrangePanel`. Model mode shows the side
+panel's tabbed view of Properties and Issues, the panel `bpmn-workbench` has. A run shows the column view of
+Tokens, Messages, Sequences and Decisions, followed by the input tables a simulation adds, every tab a column
+with a resizer of its own carrying its name; a run always begins with one column open, since the panel is as wide
+as its open columns and the run controls in its footer are cut to that width: the input tables whenever a
+simulation adds them, Tokens whenever playback is entered, and Tokens closed again whenever a simulation
+is. The others start closed to their resizers. The tabs of the other mode are taken out of the panel with `setTabVisible` rather
+than greyed or given a note, since neither set means anything in the other mode, and a hidden tab keeps its
+content, its width and whether it stands open, so the columns of a run are as the reader left them when the
+next run begins. The application says all this and not the panel: a module registering a tab knows what that
+tab wants, and only the application knows the whole arrangement, which is why the identifiers are named in
+one place there. The order is the tabs' priorities, the last of the run's being Decisions, the one a reader
+answers and therefore the one furthest from the diagram.
 
 `EngineLogPlayer` gathers the departures of one token at one node and draws them as one fork, since the
 engine copies a token per outgoing flow at every diverging gateway but the exclusive one. Instance

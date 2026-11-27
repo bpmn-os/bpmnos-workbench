@@ -34,16 +34,12 @@ const GLYPHS = {
   }
 };
 
-// The composite mode icon (an outline ring with a small centred inner glyph) as one inline SVG string, so
-// the on-canvas buttons and the Tokens-panel "model" note use the exact same visuals. `glyph` is a GLYPHS
-// key: 'greedy' (a microchip) or 'playback' (a play triangle). Pass `source` to make it a clickable inline
-// switch in the model note — createModeButtons delegates clicks on `data-mode-source` to setSource (NOT the
-// TokenPanel's `data-set-mode`, whose raw mode.setMode would reject 'greedy', which is a source not a mode).
-export function modeIcon(glyph, source) {
+// The composite mode icon (an outline ring with a small centred inner glyph) as one inline SVG string.
+// `glyph` is a GLYPHS key: 'manual' (a hand), 'greedy' (a microchip) or 'playback' (a play triangle).
+export function modeIcon(glyph) {
   const g = GLYPHS[glyph];
-  const attr = source ? ' data-mode-source="' + source + '"' : '';
   const tx = g ? Math.round((512 - g.w * 0.5) / 2) + (g.dx || 0) : 0;
-  return '<svg class="wb-mode-icon"' + attr + ' viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">'
+  return '<svg class="wb-mode-icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">'
     + '<path d="' + RING + '"/>'
     + (g ? '<g transform="translate(' + tx + ' 128) scale(0.5)"><path d="' + g.d + '"/></g>' : '')
     + '</svg>';
@@ -53,7 +49,6 @@ export default function createModeButtons(modeler, liveRun, runControls) {
   const mode = modeler.get('mode');
   const eventBus = modeler.get('eventBus');
   const canvas = modeler.get('canvas');
-  const sidePanel = modeler.get('sidePanel', false);
   const animation = modeler.get('animation', false);
   const playback = modeler.get('playback', false);
   const container = canvas.getContainer();
@@ -136,22 +131,6 @@ export default function createModeButtons(modeler, liveRun, runControls) {
 
   buttons.forEach(b => domEvent.bind(b, 'click', () => setSource(b.getAttribute('data-source'))));
 
-  // A "model note" repeats these icons inline (modeIcon(..., source) → data-mode-source), in the Tokens tab
-  // and in the Messages tab. Delegate clicks on the element holding the panes, so an icon switches source
-  // whichever tab shows it — same path as the buttons, surviving the note being re-rendered and needing no
-  // list of tabs kept in step with the panel. (We do NOT use the TokenPanel's data-set-mode, whose raw
-  // mode.setMode would throw on 'greedy'.)
-  const tokensPane = sidePanel && sidePanel.getTab && sidePanel.getTab('tokens'),
-        panes = tokensPane && tokensPane.pane && tokensPane.pane.parentNode;
-  if (panes) {
-    domEvent.bind(panes, 'click', event => {
-      const icon = event.target.closest && event.target.closest('[data-mode-source]');
-      if (icon) {
-        setSource(icon.getAttribute('data-mode-source'));
-      }
-    });
-  }
-
   modeler.on('mode.changed', event => {
     // an external switch back to Model (e.g. via another control) clears the active source
     if (event.mode === 'model' && source) {
@@ -160,9 +139,6 @@ export default function createModeButtons(modeler, liveRun, runControls) {
       greedy && greedy.deactivate();
     }
     render();
-    // The tab the user is on is theirs: a mode switch changes what a tab shows, the Tokens tab gaining its
-    // controls and the Properties tab its note, and moving them elsewhere while they read would be the
-    // control taking the panel over.
   });
 
   render();

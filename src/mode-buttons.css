@@ -42,16 +42,6 @@
   overflow: visible; /* the ring is tangent to the viewBox edges — don't let the default clip shave it */
 }
 
-/* inline in the Tokens-tab model note, these icons are clickable source switches (createModeButtons
-   delegates the click); give them the pointer + accent-hover the note's own icons get */
-.wb-mode-icon[data-mode-source] {
-  cursor: pointer;
-}
-
-.wb-mode-icon[data-mode-source]:hover {
-  color: var(--bjs-accent, hsl(205, 100%, 45%));
-}
-
 .wb-mode-buttons button + button {
   margin-left: -1px; /* collapse the shared border between segments */
 }

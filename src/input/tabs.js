@@ -10,7 +10,7 @@
  * the new one added whenever a model is read. Two consequences are worth stating rather than discovering.
  * The reader's place moves when a tab that is being shown is taken away, `removeTab` activating the first
  * that remains. And the rightmost column is the first thing clipped when the columns want more room than the
- * window has, so the last lookup is what gives way, which costs nothing while the columns start closed.
+ * window has, so the last lookup is what gives way, which is why the instance table, the one a run cannot do without, stands first.
  *
  * @param {Object} modeler
  * @param {Object} input  the provider, which owns the tables and says when the set of them changes
@@ -56,9 +56,9 @@ export default function mountInputTabs(modeler, input) {
         // Right of the columns a run fills, the last of which stands at -3. They keep the order the model
         // asks for: the instance table, then the lookups as the engine reports them.
         priority: -10 - index,
-        // Closed, as every column of this workbench is: a run beginning is no reason to open a column the
-        // reader did not ask for, and its name stands on its resizer for whoever wants it.
-        open: false
+        // Open, since a simulation begins with what it is given: the tables are what a reader fills before
+        // pressing play, and a closed column would hide them behind a resizer at the moment they are needed.
+        open: true
       });
 
       const name = document.createElement('h1'),

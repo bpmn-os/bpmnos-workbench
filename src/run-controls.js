@@ -35,26 +35,27 @@ export default function createRunControls(modeler) {
     onLoad: (log) => { loaded = log; }
   });
 
-  const footer = sidePanel && sidePanel.getSlots().footer;
+  const footer = sidePanel && sidePanel.getSlots().footer,
+        mode = modeler.get('mode', false);
 
-  if (footer) {
-    footer.appendChild(controls.element);
-  }
-
-  // A run is not modelled, so the footer is empty while the workbench is. The element is taken out and put
-  // back rather than hidden: an empty footer is a footer the panel does not draw, which is what makes the
-  // panel shorter rather than leaving a band of nothing under the columns.
-  modeler.on('mode.changed', ({ mode }) => {
+  // A run is not modelled, so the footer is empty while the workbench is, the workbench beginning in Model
+  // mode among the rest. The element is taken out and put back rather than hidden: an empty footer is a
+  // footer the panel does not draw, which is what makes the panel shorter rather than leaving a band of
+  // nothing under the columns.
+  function place(current) {
     if (!footer) {
       return;
     }
 
-    if (mode === 'model') {
+    if (current === 'model') {
       controls.element.remove();
     } else if (!controls.element.parentNode) {
       footer.appendChild(controls.element);
     }
-  });
+  }
+
+  place(mode ? mode.getMode() : 'model');
+  modeler.on('mode.changed', ({ mode }) => place(mode));
 
   return {
     element: controls.element,

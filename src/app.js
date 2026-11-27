@@ -57,7 +57,7 @@ import SequencesModule from './sequences/index.js';      // → the "Sequences" 
 import DecisionsModule from './decisions/index.js';      // → the "Decisions" tab
 import TokenRowsModule from './token-rows/index.js';     // token rows a decision panel mounts
 import createLiveRun from './live/index.js';            // the run the wasm engine performs, greedy or manual
-import createModeButtons, { modeIcon } from './mode-buttons.js';
+import createModeButtons from './mode-buttons.js';
 import createRunControls from './run-controls.js';   // the transport and the log, in the panel's footer
 import createCanvasDisplay from './canvas-display/index.js'; // what a run has reached, on the canvas
 
@@ -102,12 +102,6 @@ const modeExceptions = [ {
 
 // The side panel auto-hosts the properties panel as its first "Properties" tab (we deliberately do not
 // set the properties panel's own `parent`); IssuesPanelModule adds "Issues", TokenPanelModule adds "Tokens".
-// Both tabs a run concerns say the same thing while there is no run: how one is started. The icons are the
-// on-canvas mode buttons' own, and a click on one switches source through the same path they do.
-const runNote = 'Click ' + modeIcon('manual', 'manual')
-  + ' to simulate manually, ' + modeIcon('greedy', 'greedy')
-  + ' to start/end a greedy simulation, or ' + modeIcon('playback', 'playback')
-  + ' to start/end playback of execution logs.';
 
 const modeler = new BpmnModeler({
   container: '#canvas',
@@ -115,27 +109,12 @@ const modeler = new BpmnModeler({
     bpmnlint: getRules()
   },
   tokenPanel: {
-    // shown in the Tokens tab while in Model mode — points at the on-canvas mode buttons (same icons)
-    modelNote: runNote,
-
     // The controls a run is driven by stand in the panel's footer, under every column, since they govern
     // the run and not the list of tokens. The tab therefore draws none, and there is one set of them.
     controls: false,
 
     // expanding a token row shows what that token holds: its status, the data it reads, and the globals
     renderTokenDetail: createTokenDetailRenderer({ get: (name) => modeler.get(name) })
-  },
-  messagesPanel: {
-    // a run sends the messages, so in Model mode the tab says how a run is started, as the Tokens tab does
-    modelNote: runNote
-  },
-  sequencesPanel: {
-    // a run has the performers, so in Model mode this tab says the same as the two above it
-    modelNote: runNote
-  },
-  decisionsPanel: {
-    // a run asks for the choices, so in Model mode this tab says the same as the three above it
-    modelNote: runNote
   },
   mode: {
     // read-only outside Model mode, except for the execution data box (see `modeExceptions`)
@@ -144,10 +123,8 @@ const modeler = new BpmnModeler({
   sidePanel: {
     parent: '#side-panel',
     width: '320px',
-    // Every tab a column. A column closes to its resizer, so a reader who wants one tab at a time has it
-    // by closing the others and keeps their names in reach, which is what the tabbed view offered and no
-    // more; and the panel is then arranged the same way whatever mode the workbench is in.
-    viewMode: 'columns',
+    // Model mode's view, the one the workbench starts in; the arrangement of each mode is set below.
+    viewMode: 'tabbed',
     header: '<div class="wb-brand">'
       + '<span class="wb-brand-name">BPMNOS Workbench</span>'
       + '<a class="wb-brand-gh" href="https://github.com/bpmn-os/bpmnos-workbench" target="_blank"'
@@ -227,28 +204,60 @@ modeler.on('mode.changed', ({ mode }) => toolbar.setConfiguration(mode === 'mode
 // Whoever else writes the setting, the button says what it is.
 modeler.on('autoFocus.changed', ({ autoFocus }) => toolbar.setPressed('auto-focus', autoFocus));
 
-// Every column closed to begin with, each one opened by a double click on the resizer that carries its name.
-// The workbench says this and not the panel: a module that registers a tab knows what that tab wants, and
-// only the application knows the whole arrangement. A reader accordingly meets the diagram with the whole
-// canvas and with the names of everything they may open standing beside it, and arranges from there.
-[ 'properties', 'issues', 'tokens', 'messages', 'sequences', 'decisions' ]
-  .forEach((id) => modeler.get('sidePanel').setTabOpen(id, false));
+// Each mode has a panel of its own, which the workbench states and not the panel: a module that registers a
+// tab knows what that tab wants, and only the application knows the whole arrangement.
+//
+// Modelling is done with the tabbed view of Properties and Issues, which is the panel `bpmn-workbench` has.
+// A run is followed in the column view of the tabs a run concerns, and the input tables a simulation adds
+// join them as it begins. Neither set means anything in the other mode: the canvas is read-only during a
+// run, so the properties would edit a model that is not being edited and the issues report on one, and there
+// is no run while modelling. A tab that does not apply is therefore taken out of the panel rather than
+// greyed. A hidden tab keeps its content, its width and whether its column stands open, so a reader who
+// arranged the columns of a run finds them as they left them when the next run begins.
+const MODEL_TABS = [ 'properties', 'issues' ],
+      RUN_TABS = [ 'tokens', 'messages', 'sequences', 'decisions' ];
 
-// The Properties tab holds no meaning while a run is on: the canvas is read-only, so its fields would edit
-// a model that is not being edited. The tab keeps its title and its place and says what may be done
-// instead, which is to read what an element declares from its execution data box. The Tokens tab does the
-// same the other way round, showing a note while the workbench is in Model mode.
-const propertiesNote = 'Select an element and click '
-  + '<span class="bpmnos-icon-annotation-show wb-note-icon"></span> or '
-  + '<span class="bpmnos-icon-annotation-hide wb-note-icon"></span> '
-  + 'to show or hide its execution data.';
+function arrangePanel(mode) {
+  const sidePanel = modeler.get('sidePanel'),
+        run = mode !== 'model';
 
-modeler.on('mode.changed', ({ mode }) => {
-  const sidePanel = modeler.get('sidePanel', false);
+  MODEL_TABS.forEach((id) => sidePanel.setTabVisible(id, !run));
+  RUN_TABS.forEach((id) => sidePanel.setTabVisible(id, run));
+  sidePanel.setViewMode(run ? 'columns' : 'tabbed');
 
-  if (sidePanel && sidePanel.getTab('properties')) {
-    sidePanel.setNote('properties', mode === 'model' ? null : propertiesNote);
+  if (!run) {
+    sidePanel.activate('properties');
   }
+}
+
+// The columns of a run stand closed to their resizers, each of which names its column and opens it on a
+// double click. A run always begins with one column open, since the panel is as wide as its open columns
+// and the controls in its footer are cut to that width: a simulation opens on the input tables it adds,
+// which are what a reader fills before pressing play, and a playback, which has none, opens on its tokens.
+// The two are one column each and never both: the Tokens column a playback opened is closed again when a
+// simulation opens on its input. This is said as a run of the one kind or the other is entered and not
+// again while it lasts, so a switch between manual and greedy leaves the columns as the reader has them.
+RUN_TABS.forEach((id) => modeler.get('sidePanel').setTabOpen(id, false));
+
+let runKind = null;   // 'playback' or 'simulation' while a run is on, null while modelling
+
+arrangePanel('model');
+modeler.on('mode.changed', ({ mode }) => {
+  arrangePanel(mode);
+
+  if (mode === 'model') {
+    runKind = null;   // a return to modelling ends the run, whoever asked for it
+  }
+});
+
+modeler.on('source.changed', ({ source }) => {
+  const kind = !source ? null : source === 'playback' ? 'playback' : 'simulation';
+
+  if (kind && kind !== runKind) {
+    modeler.get('sidePanel').setTabOpen('tokens', kind === 'playback');
+  }
+
+  runKind = kind;
 });
 
 // What a run has reached, shown at the top right of the canvas: the simulated time, which while the reader
